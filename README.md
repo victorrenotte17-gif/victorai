@@ -1,6 +1,6 @@
-# VictorAI
+# NexaAI
 
-VictorAI is een desktopapp voor Windows, macOS en Linux. Met jouw eigen API-sleutel genereer je scripts en teksten via een OpenAI-compatibele `chat/completions`-API en afbeeldingen via `images/generations`.
+NexaAI is een desktopapp voor Windows, macOS en Linux met een donkere overlay-achtige interface. Met jouw eigen API-sleutel genereer je scripts en teksten via een OpenAI-compatibele `chat/completions`-API en afbeeldingen via `images/generations`.
 
 ## Functies
 
@@ -21,13 +21,13 @@ Open de laatste GitHub-release en download de build voor jouw systeem:
 Voor Windows kun je kiezen:
 
 - de `.exe`-installer voor een traditionele installatie;
-- de `.zip`-versie als de installer een tijdelijk-bestandfout geeft. Download en pak de ZIP uit en open daarna `VictorAI.exe`.
+- de `.zip`-versie als de installer een tijdelijk-bestandfout geeft. Download en pak de ZIP uit en open daarna `NexaAI.exe`.
 
 Open de app, ga naar **Instellingen** en vul je API-gegevens in. De API-sleutel wordt niet in de interface getoond en niet naar de repository gecommit.
 
 ## API-sleutel vereist
 
-VictorAI bevat geen API-sleutel. Zonder een eigen API-sleutel kunnen scripts en afbeeldingen niet worden gegenereerd. Vul na het openen van de app onder **Instellingen** je API-URL, API-sleutel en modellen in. De API-provider kan kosten in rekening brengen.
+NexaAI bevat geen API-sleutel. Zonder een eigen API-sleutel kunnen scripts en afbeeldingen niet worden gegenereerd. Vul na het openen van de app onder **Instellingen** je API-URL, API-sleutel en modellen in. De API-provider kan kosten in rekening brengen.
 
 ## Lokaal ontwikkelen
 

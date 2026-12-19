@@ -1,7 +1,7 @@
 {
-  "name": "victorai",
+  "name": "nexaai",
   "version": "0.1.0",
-  "description": "Cross-platform desktopapp voor AI-scripts en afbeeldingen met je eigen API-sleutel",
+  "description": "NexaAI desktopapp voor AI-scripts en afbeeldingen met je eigen API-sleutel",
   "main": "src/main/main.js",
   "private": true,
   "license": "UNLICENSED",

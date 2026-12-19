@@ -4,8 +4,10 @@ const fs = require('node:fs/promises');
 const { generateScript, generateImage, imageToBuffer } = require('./api');
 const { loadSettings, saveSettings, toPublicSettings } = require('./settings');
 
+app.setName('NexaAI');
+
 function settingsPath() {
-  return path.join(app.getPath('userData'), 'settings.json');
+  return path.join(app.getPath('appData'), 'victorai', 'settings.json');
 }
 
 function createWindow() {
@@ -14,7 +16,8 @@ function createWindow() {
     height: 820,
     minWidth: 900,
     minHeight: 650,
-    backgroundColor: '#0f172a',
+    title: 'NexaAI',
+    backgroundColor: '#09090b',
     show: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -66,7 +69,7 @@ app.whenReady().then(() => {
   ipcMain.handle('image:save', async (event, image) => {
     const window = BrowserWindow.fromWebContents(event.sender);
     const result = await dialog.showSaveDialog(window, {
-      defaultPath: path.join(app.getPath('downloads'), `victorai-${Date.now()}.png`),
+      defaultPath: path.join(app.getPath('downloads'), `nexaai-${Date.now()}.png`),
       filters: [{ name: 'PNG-afbeelding', extensions: ['png'] }]
     });
     if (result.canceled || !result.filePath) {
