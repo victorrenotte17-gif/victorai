@@ -73,6 +73,12 @@
             <h3>API-instellingen</h3>
             <p class="help">Gebruik een OpenAI-compatibele API met chat/completions en images/generations. De sleutel blijft op je computer.</p>
             <form id="settings-form">
+              <label for="provider">AI-provider</label>
+              <select id="provider">
+                <option value="openai">OpenAI-compatibel</option>
+                <option value="mistral">Mistral AI</option>
+              </select>
+              <p class="help">Kies Mistral AI voor een Mistral API-sleutel.</p>
               <label for="base-url">API-base-URL</label>
               <input id="base-url" type="url" required placeholder="https://api.openai.com/v1">
               <label for="api-key">API-sleutel</label>

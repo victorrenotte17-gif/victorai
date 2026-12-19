@@ -61,3 +61,22 @@ test('saveSettings gebruikt een lokale fallback zonder secure storage', async (t
 test('normalizeSettings weigert ongeldige protocollen', () => {
   assert.throws(() => normalizeSettings({ baseUrl: 'ftp://example.com' }), /http/);
 });
+
+test('saveSettings bewaart de Mistral provider en API-sleutel', async (t) => {
+  const filePath = await temporarySettingsPath(t);
+  const storage = createSecureStorage();
+  const saved = await saveSettings(filePath, storage, {
+    provider: 'mistral',
+    baseUrl: 'https://api.mistral.ai/v1',
+    textModel: 'mistral-small-latest',
+    imageModel: 'mistral-small-latest',
+    apiKey: 'mistral-secret'
+  });
+  assert.equal(saved.provider, 'mistral');
+  assert.equal(saved.apiKey, 'mistral-secret');
+  const publicSettings = toPublicSettings(saved);
+  assert.equal(publicSettings.provider, 'mistral');
+  assert.equal(publicSettings.apiKeySet, true);
+  const loaded = await loadSettings(filePath, storage);
+  assert.equal(loaded.apiKey, 'mistral-secret');
+});

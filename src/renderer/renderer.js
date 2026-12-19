@@ -13,6 +13,7 @@ const elements = {
   imagePreview: byId('image-preview'),
   imageOutput: byId('image-output'),
   settingsForm: byId('settings-form'),
+  provider: byId('provider'),
   baseUrl: byId('base-url'),
   apiKey: byId('api-key'),
   apiKeyHelp: byId('api-key-help'),
@@ -74,6 +75,7 @@ function updateApiKeyHelp(settings) {
 async function loadSettings() {
   try {
     const settings = await window.nexaAI.getSettings();
+    elements.provider.value = settings.provider || 'openai';
     elements.baseUrl.value = settings.baseUrl;
     elements.textModel.value = settings.textModel;
     elements.imageModel.value = settings.imageModel;
@@ -91,11 +93,24 @@ document.querySelectorAll('.tab-button').forEach((button) => {
 
 elements.apiKeyBadge.addEventListener('click', () => activateTab('settings'));
 
+elements.provider.addEventListener('change', () => {
+  if (elements.provider.value === 'mistral') {
+    elements.baseUrl.value = 'https://api.mistral.ai/v1';
+    elements.textModel.value = 'mistral-small-latest';
+    elements.imageModel.value = 'mistral-small-latest';
+  } else {
+    elements.baseUrl.value = 'https://api.openai.com/v1';
+    elements.textModel.value = 'gpt-4o-mini';
+    elements.imageModel.value = 'gpt-image-1';
+  }
+});
+
 elements.settingsForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   setBusy(settingsSaveButton, true, 'Opslaan...');
   try {
     const settings = await window.nexaAI.saveSettings({
+      provider: elements.provider.value,
       baseUrl: elements.baseUrl.value,
       textModel: elements.textModel.value,
       imageModel: elements.imageModel.value,

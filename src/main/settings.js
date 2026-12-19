@@ -2,6 +2,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 
 const DEFAULT_SETTINGS = Object.freeze({
+  provider: 'openai',
   baseUrl: 'https://api.openai.com/v1',
   textModel: 'gpt-4o-mini',
   imageModel: 'gpt-image-1',
@@ -14,6 +15,11 @@ function cleanString(value, fallback = '') {
   }
   const trimmed = value.trim();
   return trimmed || fallback;
+}
+
+function normalizeProvider(value) {
+  const provider = cleanString(value, DEFAULT_SETTINGS.provider);
+  return ['openai', 'mistral'].includes(provider) ? provider : DEFAULT_SETTINGS.provider;
 }
 
 function normalizeBaseUrl(value) {
@@ -32,6 +38,7 @@ function normalizeBaseUrl(value) {
 
 function normalizeSettings(input = {}) {
   return {
+    provider: normalizeProvider(input.provider),
     baseUrl: normalizeBaseUrl(input.baseUrl),
     textModel: cleanString(input.textModel, DEFAULT_SETTINGS.textModel),
     imageModel: cleanString(input.imageModel, DEFAULT_SETTINGS.imageModel),
@@ -103,6 +110,7 @@ async function saveSettings(filePath, secureStorage, input = {}) {
 
 function toPublicSettings(settings) {
   return {
+    provider: settings.provider,
     baseUrl: settings.baseUrl,
     textModel: settings.textModel,
     imageModel: settings.imageModel,

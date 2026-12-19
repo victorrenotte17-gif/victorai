@@ -58,7 +58,8 @@ app.whenReady().then(() => {
       apiKey: settings.apiKey,
       model: settings.imageModel,
       prompt: input?.prompt,
-      size: input?.size || settings.imageSize
+      size: input?.size || settings.imageSize,
+      provider: settings.provider
     });
   });
 
