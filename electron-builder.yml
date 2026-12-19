@@ -1,5 +1,5 @@
-appId: com.victorai.desktop
-productName: VictorAI
+appId: com.nexaai.desktop
+productName: NexaAI
 directories:
   output: dist
 files:

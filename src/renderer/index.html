@@ -4,84 +4,107 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https: http:;">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VictorAI</title>
+    <title>NexaAI</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <header class="app-header">
-      <div>
-        <h1>VictorAI</h1>
-        <p>Scripts en afbeeldingen met jouw eigen API-sleutel</p>
-      </div>
-      <nav class="tabs" aria-label="Hoofdnavigatie">
-        <button class="tab-button active" data-tab="script">Script</button>
-        <button class="tab-button" data-tab="image">Afbeelding</button>
-        <button class="tab-button" data-tab="settings">Instellingen</button>
-      </nav>
-    </header>
-    <main>
-      <section id="tab-script" class="tab-panel active">
-        <div class="card">
-          <label for="script-prompt">Wat moet de AI maken?</label>
-          <textarea id="script-prompt" rows="6" placeholder="Bijvoorbeeld: maak een Python-script dat ..."></textarea>
-          <div class="actions">
-            <button id="generate-script" class="primary">Script genereren</button>
-            <button id="copy-script" class="secondary" disabled>Kopieer script</button>
-          </div>
-          <p id="script-status" class="status" role="status"></p>
-          <pre id="script-output" class="output" hidden></pre>
-        </div>
-      </section>
-      <section id="tab-image" class="tab-panel">
-        <div class="card">
-          <label for="image-prompt">Beschrijf je afbeelding</label>
-          <textarea id="image-prompt" rows="5" placeholder="Bijvoorbeeld: een kleurrijk landschap bij zonsopkomst ..."></textarea>
-          <div class="actions">
-            <button id="generate-image" class="primary">Afbeelding genereren</button>
-            <button id="save-image" class="secondary" disabled>Afbeelding opslaan</button>
-          </div>
-          <p id="image-status" class="status" role="status"></p>
-          <div id="image-preview" class="image-preview" hidden>
-            <img id="image-output" alt="Gegenereerde afbeelding">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">N</div>
+          <div>
+            <h1>NexaAI</h1>
+            <p>Jouw AI-werkblad</p>
           </div>
         </div>
-      </section>
-      <section id="tab-settings" class="tab-panel">
-        <div class="card">
-          <h2>API-instellingen</h2>
-          <p class="help">Gebruik een OpenAI-compatibele API met chat/completions en images/generations. De sleutel blijft op je computer.</p>
-          <form id="settings-form">
-            <label for="base-url">API-base-URL</label>
-            <input id="base-url" type="url" required placeholder="https://api.openai.com/v1">
-            <label for="api-key">API-sleutel</label>
-            <input id="api-key" type="password" autocomplete="off" placeholder="Plak je API-sleutel">
-            <p id="api-key-help" class="help"></p>
-            <div class="form-grid">
-              <div>
-                <label for="text-model">Tekstmodel</label>
-                <input id="text-model" required placeholder="gpt-4o-mini">
-              </div>
-              <div>
-                <label for="image-model">Beeldmodel</label>
-                <input id="image-model" required placeholder="gpt-image-1">
-              </div>
-            </div>
-            <label for="image-size">Afbeeldingsformaat</label>
-            <select id="image-size">
-              <option value="1024x1024">1024 × 1024</option>
-              <option value="1024x1792">1024 × 1792</option>
-              <option value="1792x1024">1792 × 1024</option>
-              <option value="1024x1536">1024 × 1536</option>
-              <option value="1536x1024">1536 × 1024</option>
-            </select>
+        <nav class="tabs" aria-label="Hoofdnavigatie">
+          <button class="tab-button active" data-tab="script">Script</button>
+          <button class="tab-button" data-tab="image">Afbeelding</button>
+          <button class="tab-button" data-tab="settings">Instellingen</button>
+        </nav>
+        <div class="sidebar-footer">
+          <button id="api-key-badge" class="api-key-badge">API-sleutel nodig</button>
+        </div>
+      </aside>
+      <main>
+        <section id="tab-script" class="tab-panel active">
+          <div class="panel-header">
+            <span class="eyebrow">NexaAI overlay</span>
+            <h2>Wat ga je maken?</h2>
+            <p>Beschrijf je opdracht en NexaAI genereert een script of tekst.</p>
+          </div>
+          <div class="card">
+            <label for="script-prompt">Je opdracht</label>
+            <textarea id="script-prompt" rows="6" placeholder="Bijvoorbeeld: maak een Python-script dat ..."></textarea>
             <div class="actions">
-              <button type="submit" class="primary">Instellingen opslaan</button>
+              <button id="generate-script" class="primary">Script genereren</button>
+              <button id="copy-script" class="secondary" disabled>Kopieer script</button>
             </div>
-            <p id="settings-status" class="status" role="status"></p>
-          </form>
-        </div>
-      </section>
-    </main>
+            <p id="script-status" class="status" role="status"></p>
+            <pre id="script-output" class="output" hidden></pre>
+          </div>
+        </section>
+        <section id="tab-image" class="tab-panel">
+          <div class="panel-header">
+            <span class="eyebrow">Beeldgeneratie</span>
+            <h2>Beschrijf je afbeelding</h2>
+            <p>Geef een duidelijke beschrijving en zie het resultaat direct.</p>
+          </div>
+          <div class="card">
+            <label for="image-prompt">Je beschrijving</label>
+            <textarea id="image-prompt" rows="5" placeholder="Bijvoorbeeld: een kleurrijk landschap bij zonsopkomst ..."></textarea>
+            <div class="actions">
+              <button id="generate-image" class="primary">Afbeelding genereren</button>
+              <button id="save-image" class="secondary" disabled>Afbeelding opslaan</button>
+            </div>
+            <p id="image-status" class="status" role="status"></p>
+            <div id="image-preview" class="image-preview" hidden>
+              <img id="image-output" alt="Gegenereerde afbeelding">
+            </div>
+          </div>
+        </section>
+        <section id="tab-settings" class="tab-panel">
+          <div class="panel-header">
+            <span class="eyebrow">API-configuratie</span>
+            <h2>Instellingen</h2>
+            <p>Vul hier je eigen API-sleutel en modellen in.</p>
+          </div>
+          <div class="card">
+            <h3>API-instellingen</h3>
+            <p class="help">Gebruik een OpenAI-compatibele API met chat/completions en images/generations. De sleutel blijft op je computer.</p>
+            <form id="settings-form">
+              <label for="base-url">API-base-URL</label>
+              <input id="base-url" type="url" required placeholder="https://api.openai.com/v1">
+              <label for="api-key">API-sleutel</label>
+              <input id="api-key" type="password" autocomplete="off" placeholder="Plak je API-sleutel">
+              <p id="api-key-help" class="help"></p>
+              <div class="form-grid">
+                <div>
+                  <label for="text-model">Tekstmodel</label>
+                  <input id="text-model" required placeholder="gpt-4o-mini">
+                </div>
+                <div>
+                  <label for="image-model">Beeldmodel</label>
+                  <input id="image-model" required placeholder="gpt-image-1">
+                </div>
+              </div>
+              <label for="image-size">Afbeeldingsformaat</label>
+              <select id="image-size">
+                <option value="1024x1024">1024 × 1024</option>
+                <option value="1024x1792">1024 × 1792</option>
+                <option value="1792x1024">1792 × 1024</option>
+                <option value="1024x1536">1024 × 1536</option>
+                <option value="1536x1024">1536 × 1024</option>
+              </select>
+              <div class="actions">
+                <button type="submit" class="primary">Instellingen opslaan</button>
+              </div>
+              <p id="settings-status" class="status" role="status"></p>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
     <script src="renderer.js"></script>
   </body>
 </html>

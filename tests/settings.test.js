@@ -14,7 +14,7 @@ function createSecureStorage() {
 }
 
 async function temporarySettingsPath(t) {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'victorai-'));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'nexaai-'));
   t.after(() => fs.rm(directory, { recursive: true, force: true }));
   return path.join(directory, 'settings.json');
 }

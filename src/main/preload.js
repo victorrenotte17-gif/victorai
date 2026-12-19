@@ -1,6 +1,6 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
-contextBridge.exposeInMainWorld('victorAI', {
+contextBridge.exposeInMainWorld('nexaAI', {
   getSettings: () => ipcRenderer.invoke('settings:get'),
   saveSettings: (settings) => ipcRenderer.invoke('settings:save', settings),
   generateScript: (prompt) => ipcRenderer.invoke('ai:generateScript', { prompt }),

@@ -14,7 +14,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          release_notes="VictorAI $GITHUB_REF_NAME. Download de build voor Windows, macOS of Linux, open de app, ga naar Instellingen en vul jouw eigen API-URL, API-sleutel en modellen in. VictorAI bevat geen API-sleutel."
+          release_notes="NexaAI $GITHUB_REF_NAME. Download de build voor Windows, macOS of Linux, open de app, ga naar Instellingen en vul jouw eigen API-URL, API-sleutel en modellen in. NexaAI bevat geen API-sleutel."
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release edit "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "$release_notes"
           else
