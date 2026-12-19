@@ -12,6 +12,7 @@ asar: true
 win:
   target:
     - nsis
+    - zip
 mac:
   target:
     - dmg
