@@ -29,6 +29,10 @@ Open de app, ga naar **Instellingen** en vul je API-gegevens in. De API-sleutel 
 
 NexaAI bevat geen API-sleutel. Zonder een eigen API-sleutel kunnen scripts en afbeeldingen niet worden gegenereerd. Vul na het openen van de app onder **Instellingen** je API-URL, API-sleutel en modellen in. De API-provider kan kosten in rekening brengen.
 
+## Mistral AI
+
+Kies in **Instellingen** bij **AI-provider** de optie **Mistral AI**. De app vult `https://api.mistral.ai/v1` en `mistral-small-latest` in. Scripts werken via `chat/completions`; afbeeldingen werken via de ingebouwde `image_generation`-tool.
+
 ## Lokaal ontwikkelen
 
 ```bash

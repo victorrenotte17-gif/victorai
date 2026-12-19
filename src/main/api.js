@@ -47,6 +47,81 @@ async function fetchJson(url, options = {}) {
   }
 }
 
+function messagesFromResponse(data) {
+  const messages = [];
+  for (const choice of data?.choices || []) {
+    if (Array.isArray(choice?.messages)) {
+      messages.push(...choice.messages);
+    }
+    if (choice?.message) {
+      messages.push(choice.message);
+    }
+  }
+  return messages;
+}
+
+function textFromContent(content) {
+  if (typeof content === 'string') {
+    return content;
+  }
+  if (Array.isArray(content)) {
+    return content.map((chunk) => {
+      if (typeof chunk === 'string') {
+        return chunk;
+      }
+      if (chunk?.type === 'text') {
+        return chunk.text || '';
+      }
+      return '';
+    }).join('');
+  }
+  return '';
+}
+
+function extractScript(data) {
+  for (const message of messagesFromResponse(data)) {
+    const text = textFromContent(message?.content).trim();
+    if (text) {
+      return text;
+    }
+  }
+  return '';
+}
+
+function extractImageUrl(data) {
+  for (const message of messagesFromResponse(data)) {
+    const content = message?.content;
+    const chunks = Array.isArray(content) ? content : [content];
+    for (const chunk of chunks) {
+      if (typeof chunk === 'string') {
+        const match = chunk.match(/https?:\/\/\S+/);
+        if (match) {
+          return match[0];
+        }
+        continue;
+      }
+      if (!chunk || typeof chunk !== 'object') {
+        continue;
+      }
+      if (chunk.type === 'image_url') {
+        if (typeof chunk.image_url === 'string' && chunk.image_url) {
+          return chunk.image_url;
+        }
+        if (chunk.image_url && typeof chunk.image_url.url === 'string') {
+          return chunk.image_url.url;
+        }
+      }
+      if (chunk.type === 'text' && typeof chunk.text === 'string') {
+        const match = chunk.text.match(/https?:\/\/\S+/);
+        if (match) {
+          return match[0];
+        }
+      }
+    }
+  }
+  return '';
+}
+
 async function generateScript({ baseUrl, apiKey, model, prompt }) {
   if (!apiKey) {
     throw new Error('Voer eerst een API-sleutel in via Instellingen.');
@@ -77,14 +152,14 @@ async function generateScript({ baseUrl, apiKey, model, prompt }) {
       temperature: 0.2
     })
   });
-  const content = data?.choices?.[0]?.message?.content;
-  if (typeof content !== 'string' || !content.trim()) {
+  const content = extractScript(data);
+  if (!content) {
     throw new Error('De API gaf geen script terug.');
   }
   return content;
 }
 
-async function generateImage({ baseUrl, apiKey, model, prompt, size }) {
+async function generateImage({ baseUrl, apiKey, model, prompt, size, provider }) {
   if (!apiKey) {
     throw new Error('Voer eerst een API-sleutel in via Instellingen.');
   }
@@ -95,6 +170,25 @@ async function generateImage({ baseUrl, apiKey, model, prompt, size }) {
   const imageModel = String(model || '').trim();
   if (!imageModel) {
     throw new Error('Vul een beeldmodel in via Instellingen.');
+  }
+  if (String(provider || '').toLowerCase() === 'mistral') {
+    const data = await fetchJson(`${normalizeBaseUrl(baseUrl)}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model: imageModel,
+        messages: [{ role: 'user', content: `Generate an image: ${text}` }],
+        tools: [{ type: 'image_generation' }]
+      })
+    });
+    const imageUrl = extractImageUrl(data);
+    if (imageUrl) {
+      return { type: 'url', value: imageUrl };
+    }
+    throw new Error('De API gaf geen afbeelding terug. Controleer of je Mistral-model image_generation ondersteunt.');
   }
   const body = { model: imageModel, prompt: text };
   if (size) {

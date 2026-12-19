@@ -106,3 +106,39 @@ test('imageToBuffer converteert base64', async () => {
   });
   assert.equal(buffer.toString(), 'png-data');
 });
+
+test('generateImage gebruikt de Mistral image_generation tool', async (t) => {
+  let request;
+  useFetch(t, async (url, options) => {
+    request = { url, options };
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        choices: [
+          {
+            messages: [
+              {
+                content: [
+                  { type: 'image_url', image_url: 'https://files.mistral.ai/generated/image.png' },
+                  { type: 'text', text: 'Hier is je afbeelding.' }
+                ]
+              }
+            ]
+          }
+        ]
+      })
+    };
+  });
+  const result = await generateImage({
+    baseUrl: 'https://api.mistral.ai/v1',
+    apiKey: 'mistral-key',
+    model: 'mistral-small-latest',
+    prompt: 'Een zonsondergang',
+    provider: 'mistral'
+  });
+  assert.deepEqual(result, { type: 'url', value: 'https://files.mistral.ai/generated/image.png' });
+  assert.equal(request.url, 'https://api.mistral.ai/v1/chat/completions');
+  const body = JSON.parse(request.options.body);
+  assert.equal(body.tools[0].type, 'image_generation');
+});
