@@ -14,9 +14,14 @@ VictorAI is een desktopapp voor Windows, macOS en Linux. Met jouw eigen API-sleu
 
 Open de laatste GitHub-release en download de build voor jouw systeem:
 
-- Windows: `.exe`-installer
+- Windows: `.exe`-installer of `.zip`-versie
 - macOS: `.dmg`-image
 - Linux: `.AppImage`
+
+Voor Windows kun je kiezen:
+
+- de `.exe`-installer voor een traditionele installatie;
+- de `.zip`-versie als de installer een tijdelijk-bestandfout geeft. Download en pak de ZIP uit en open daarna `VictorAI.exe`.
 
 Open de app, ga naar **Instellingen** en vul je API-gegevens in. De API-sleutel wordt niet in de interface getoond en niet naar de repository gecommit.
 
